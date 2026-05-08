@@ -4,6 +4,7 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { collection, getDocs, query, orderBy, Timestamp } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
+import imageCompression from 'browser-image-compression';
 import { db } from '@/lib/firebase/config';
 import { useAuth } from '@/context/AuthContext';
 import { SEED_EVENTS, SEED_MENU, SEED_GALLERY } from '@/lib/data/seed-data';
@@ -157,13 +158,45 @@ export default function AdminDashboard() {
 
   const handleUpload = async (file: File, folder: string): Promise<string> => {
     setUploading(true);
+    let fileToUpload = file;
+    
+    try {
+      const options = {
+        maxSizeMB: 1, // Max file size in MB
+        maxWidthOrHeight: 1920, // Max width/height 
+        useWebWorker: true,
+      };
+      
+      console.log(`Original file size: ${(file.size / 1024 / 1024).toFixed(2)} MB`);
+      const compressedBlob = await imageCompression(file, options);
+      console.log(`Compressed file size: ${(compressedBlob.size / 1024 / 1024).toFixed(2)} MB`);
+      
+      // Convert the compressed Blob back to a File to retain the name
+      fileToUpload = new File([compressedBlob], file.name, {
+        type: compressedBlob.type,
+      });
+    } catch (error) {
+      console.warn('Image compression failed. Proceeding with original file.', error);
+    }
+
     const fd = new FormData();
-    fd.append('file', file);
+    fd.append('file', fileToUpload);
     fd.append('folder', folder);
-    const r = await fetch('/api/upload', { method: 'POST', body: fd });
-    const d = await r.json();
-    setUploading(false);
-    return d.url || '';
+    
+    try {
+      const r = await fetch('/api/upload', { method: 'POST', body: fd });
+      if (!r.ok) {
+        throw new Error(`Upload failed with status ${r.status}`);
+      }
+      const d = await r.json();
+      setUploading(false);
+      return d.url || '';
+    } catch (err) {
+      console.error('Upload error:', err);
+      alert('Failed to upload image. It might still be too large.');
+      setUploading(false);
+      return '';
+    }
   };
 
   // ─── Auth token helper ───
