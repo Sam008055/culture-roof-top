@@ -1,0 +1,115 @@
+.reviewsSection {
+  padding: var(--section-padding-y) 0;
+  background-color: var(--charcoal);
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0 var(--container-padding-x);
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.heading {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--cream);
+  line-height: 1.1;
+}
+
+.heading span {
+  font-style: italic;
+  color: var(--amber-glow);
+}
+
+.marqueeContainer {
+  position: relative;
+  width: 100vw;
+  display: flex;
+  overflow: hidden;
+  /* Soft fade at edges */
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marqueeTrack {
+  display: flex;
+  gap: 2rem;
+  padding-left: 2rem;
+  animation: scroll 40s linear infinite;
+  width: max-content;
+}
+
+@media (hover: hover) {
+  .marqueeTrack:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    /* Translate by exactly half the width since we duplicated the items */
+    transform: translateX(calc(-50% - 1rem)); 
+  }
+}
+
+.reviewCard {
+  width: 300px;
+  background-color: var(--midnight);
+  padding: 2rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex-shrink: 0;
+  transition: border-color var(--duration-normal) ease;
+}
+
+@media (min-width: 768px) {
+  .reviewCard {
+    width: 400px;
+  }
+}
+
+@media (hover: hover) {
+  .reviewCard:hover {
+    border-color: var(--amber-muted);
+  }
+}
+
+.stars {
+  color: var(--amber);
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+}
+
+.reviewText {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--cream);
+  font-style: italic;
+  flex-grow: 1;
+}
+
+.author {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--smoke);
+  font-weight: 500;
+}

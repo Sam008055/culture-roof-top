@@ -1,0 +1,154 @@
+.footer {
+  background-color: var(--midnight);
+  padding: 4rem 0 2rem;
+  border-top: 1px solid var(--border);
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 1024px) {
+  .footer {
+    padding: 6rem 0 2rem;
+  }
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--container-padding-x);
+}
+
+.topSection {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+  margin-bottom: 4rem;
+}
+
+@media (min-width: 1024px) {
+  .topSection {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.logoSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.logo {
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  color: var(--cream);
+  letter-spacing: 0.15em;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.tagline {
+  font-family: var(--font-accent);
+  font-size: 1.25rem;
+  color: var(--amber);
+  font-style: italic;
+  letter-spacing: 0.05em;
+}
+
+.linksGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+@media (min-width: 768px) {
+  .linksGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .linksGrid {
+    gap: 6rem;
+  }
+}
+
+.linkGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.groupTitle {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--smoke);
+  font-weight: 600;
+}
+
+.linkList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.link {
+  font-size: 0.9rem;
+  color: var(--cream);
+  text-decoration: none;
+  transition: color var(--duration-fast) ease;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.textBlock {
+  font-size: 0.9rem;
+  color: var(--smoke-light);
+  line-height: 1.5;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--amber);
+  }
+}
+
+.bottomSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 768px) {
+  .bottomSection {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.copyright {
+  font-size: 0.8rem;
+  color: var(--smoke);
+}
+
+.legalLinks {
+  display: flex;
+  gap: 2rem;
+}
+
+.legalLink {
+  font-size: 0.8rem;
+  color: var(--smoke);
+  text-decoration: none;
+  transition: color var(--duration-fast) ease;
+}
+
+@media (hover: hover) {
+  .legalLink:hover {
+    color: var(--cream);
+  }
+}

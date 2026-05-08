@@ -1,0 +1,140 @@
+.aboutSection {
+  padding: var(--section-padding-y) 0;
+  background-color: var(--midnight);
+  position: relative;
+  z-index: 2;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--container-padding-x);
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+@media (min-width: 1024px) {
+  .container {
+    flex-direction: row;
+    align-items: center;
+    gap: 6rem;
+  }
+}
+
+.imageWrapper {
+  width: 100%;
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .imageWrapper {
+    width: 60%;
+  }
+}
+
+.imageContainer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/5;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .imageContainer {
+    aspect-ratio: 3/4;
+  }
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+  .imageContainer:hover .image {
+    transform: scale(1.05);
+  }
+}
+
+.textWrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .textWrapper {
+    width: 40%;
+    padding-right: 2rem;
+  }
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.heading {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: var(--cream);
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+
+.heading span {
+  font-style: italic;
+  color: var(--amber-glow);
+}
+
+.paragraph {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--smoke-light);
+}
+
+@media (min-width: 1024px) {
+  .paragraph {
+    font-size: 1.125rem;
+  }
+}
+
+.ctaLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  width: fit-content;
+  group: true;
+}
+
+.ctaText {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  color: var(--cream);
+  transition: color var(--duration-fast) ease;
+}
+
+.ctaLine {
+  width: 40px;
+  height: 1px;
+  background-color: var(--amber);
+  transition: width var(--duration-normal) var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+  .ctaLink:hover .ctaText {
+    color: var(--amber);
+  }
+  
+  .ctaLink:hover .ctaLine {
+    width: 60px;
+  }
+}

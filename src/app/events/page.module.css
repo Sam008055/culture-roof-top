@@ -1,0 +1,213 @@
+.pageWrapper {
+  min-height: 100vh;
+  background-color: var(--midnight);
+  padding: calc(var(--nav-height) + 4rem) 0 6rem;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--container-padding-x);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 4rem;
+  max-width: 600px;
+}
+
+.eyebrow {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.heading {
+  font-size: clamp(3rem, 8vw, 5rem);
+  color: var(--cream);
+  line-height: 1;
+}
+
+.heading span {
+  font-style: italic;
+  color: var(--amber-glow);
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: var(--smoke-light);
+  line-height: 1.6;
+  margin-top: 1rem;
+}
+
+.eventsList {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+@media (min-width: 1024px) {
+  .eventsList {
+    gap: 4rem;
+  }
+}
+
+.eventCard {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--charcoal);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color var(--duration-normal) ease;
+}
+
+@media (min-width: 1024px) {
+  .eventCard {
+    flex-direction: row;
+    align-items: center;
+    height: 400px;
+  }
+}
+
+@media (hover: hover) {
+  .eventCard:hover {
+    border-color: var(--amber-muted);
+  }
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+}
+
+@media (min-width: 1024px) {
+  .imageWrapper {
+    width: 50%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+  .eventCard:hover .image {
+    transform: scale(1.05);
+  }
+}
+
+.dateBadge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background-color: var(--midnight);
+  padding: 0.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.month {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: var(--amber);
+  letter-spacing: 0.1em;
+}
+
+.day {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--cream);
+  line-height: 1;
+}
+
+.eventInfo {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex-grow: 1;
+}
+
+@media (min-width: 1024px) {
+  .eventInfo {
+    width: 50%;
+    padding: 3rem;
+  }
+}
+
+.statusWrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.statusBadge {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background-color: rgba(76, 175, 125, 0.1);
+  color: var(--success);
+  padding: 0.35rem 0.75rem;
+  border-radius: 100px;
+  font-weight: 600;
+}
+
+.statusWaitlist {
+  background-color: rgba(201, 77, 77, 0.1);
+  color: var(--rouge);
+}
+
+.price {
+  font-family: var(--font-accent);
+  font-size: 1.1rem;
+  color: var(--amber);
+}
+
+.eventTitle {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--cream);
+  line-height: 1.2;
+}
+
+.eventDesc {
+  font-size: 1rem;
+  color: var(--smoke);
+  line-height: 1.6;
+}
+
+.ctaBtn {
+  margin-top: 1rem;
+  display: inline-block;
+  background-color: transparent;
+  color: var(--cream);
+  border: 1px solid var(--amber);
+  padding: 1rem 2rem;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  transition: all var(--duration-fast) ease;
+}
+
+@media (hover: hover) {
+  .ctaBtn:hover {
+    background-color: var(--amber);
+    color: var(--midnight);
+  }
+}
